@@ -6,6 +6,7 @@ import { site, standards } from "@/lib/site";
 const explore = [
   { href: "/#services", label: "Services" },
   { href: "/#barbers", label: "Barbers" },
+  { href: "/#location", label: "Location" },
   { href: "/#about", label: "About Us" },
   { href: "/book", label: "Book Online" },
   { href: "/events", label: "Events" },

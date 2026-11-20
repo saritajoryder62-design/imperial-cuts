@@ -7,10 +7,7 @@ const links = [
   { href: "/#top", label: "Home" },
   { href: "/#about", label: "About Us" },
   { href: "/#services", label: "Services" },
-  { href: "/#barbers", label: "Barbers" },
-  { href: "/#location", label: "Location" },
   { href: "/events", label: "Events" },
-  { href: "/opportunities", label: "Opportunities" },
 ];
 
 /**
