@@ -1,6 +1,6 @@
 import type { Catalog } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/server";
-import { candidateSlots, upcomingDays, type Availability, type Slot } from "./time";
+import { candidateSlots, slotLabels, upcomingDays, type Availability, type Slot } from "./time";
 
 export { availabilityKey, type Availability } from "./time";
 
@@ -44,15 +44,11 @@ export async function loadAvailability(
       const free = new Set((data ?? []).map((ts) => new Date(ts).toISOString()));
       const slots: Slot[] = candidates.map((slot) => ({ ...slot, taken: !free.has(slot.start) }));
 
-      // Safety net: never hide a time the database says is free.
+      // Safety net: never hide a time the database says is free, for example
+      // while cached opening hours are older than the database's.
       const known = new Set(slots.map((slot) => slot.start));
       for (const start of free) {
-        if (!known.has(start)) {
-          const extra = candidateSlots(date, hours, service.durationMin, 1, new Date(start)).find(
-            (slot) => slot.start === start,
-          );
-          if (extra) slots.push({ ...extra, taken: false });
-        }
+        if (!known.has(start)) slots.push({ ...slotLabels(start), taken: false });
       }
       slots.sort((a, b) => a.start.localeCompare(b.start));
       return [date, slots];
