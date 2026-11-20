@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/*
+ * Imperial Cuts design tokens (handover section 3).
+ * Gold is the only accent colour. Every photo is black-and-white.
+ */
+@theme {
+  --color-bg: #000000;
+  --color-surface: #0e0e0d;
+  --color-surface-2: #1a1816;
+  --color-surface-gold: #1a1610;
+  --color-border: #2a2826;
+  --color-border-strong: #3a3631;
+  --color-divider: #1f1d1b;
+  --color-gold: #c9a36a;
+  --color-gold-hover: #e2c48f;
+  --color-text: #f5f1ea;
+  --color-text-body: #e8e4dc;
+  --color-text-muted: #bdb6aa;
+  --color-text-subtle: #9a9388;
+  --color-text-faint: #8a8276;
+  --color-success: #6fbf73;
+  --color-danger: #e07a5f;
+  /* Text that sits on a gold background */
+  --color-ink: #111110;
+
+  /* The approved design collapses every multi-column layout below 900px. */
+  --breakpoint-md: 56.25rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-script: var(--font-mr-dafoe), cursive;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    /* Keeps in-page targets clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-body);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Small gold label that sits above a heading. */
+  .eyebrow {
+    color: var(--color-gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  /* Oswald, uppercase heading style. Size is set per use. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  /* Pill buttons. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 12px 28px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: var(--color-gold-hover);
+  }
+
+  .btn-ghost {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .btn-ghost:hover {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  /* White outline version, used over the hero photo. */
+  .btn-ghost-light {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-primary:disabled:hover {
+    background: var(--color-gold);
+  }
+
+  /* Gold text link with a lighter hover. */
+  .link-gold {
+    color: var(--color-gold);
+    transition: color 0.2s;
+  }
+  .link-gold:hover {
+    color: var(--color-gold-hover);
+  }
+
+  /* All photos are black-and-white. */
+  .photo-bw {
+    filter: grayscale(1) contrast(1.08);
+  }
+
+  /* Text fields on the booking form. */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+  }
+  .field::placeholder {
+    color: var(--color-text-faint);
+  }
+  .field:focus-visible {
+    outline-offset: 1px;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  /*
+   * Radio cards and chips. The real <input> stays in the label so the
+   * keyboard and screen readers use it; it is only hidden visually.
+   */
+  .choice,
+  .chip {
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .choice input,
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .choice:hover,
+  .chip:hover {
+    border-color: var(--color-gold);
+  }
+  .choice:has(input:checked) {
+    border-color: var(--color-gold);
+    background: var(--color-surface-gold);
+  }
+  .chip:has(input:checked) {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .choice:has(input:focus-visible),
+  .chip:has(input:focus-visible) {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  .chip:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .chip:has(input:disabled):hover {
+    border-color: var(--color-border);
+  }
+  .chip-taken {
+    text-decoration: line-through;
+  }
+  .chip-taken:has(input:disabled) {
+    opacity: 0.35;
+  }
+
+  /* Disclosure marker for <details> summaries. */
+  .disclosure summary {
+    list-style: none;
+  }
+  .disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure summary::after {
+    content: "+";
+    margin-left: auto;
+    padding-left: 1rem;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .disclosure[open] summary::after {
+    content: "\2212";
+  }
+}
+
+/* ---------- Barber carousel ---------- */
+.carousel-track {
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-color: var(--color-border-strong) transparent;
+  scrollbar-width: thin;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * ---------- Main navigation ----------
+ * One link list for every screen size. Below 900px it is a popover opened
+ * by the menu button; from 900px it sits inline in the header.
+ */
+.menu-button {
+  anchor-name: --menu-button;
+}
+.site-menu {
+  position: fixed;
+  inset: auto;
+  /* Browsers without anchor positioning keep this offset. */
+  top: 4.5rem;
+  top: anchor(--menu-button bottom);
+  right: 1rem;
+  width: min(80dvw, 20rem);
+  max-height: calc(100dvh - 6rem);
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  overflow: auto;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text-body);
+}
+.site-menu:popover-open {
+  display: flex;
+}
+.site-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  transition: color 0.2s;
+}
+.site-menu a:hover {
+  color: var(--color-gold);
+}
+
+@media (width >= 56.25rem) {
+  .menu-button {
+    display: none;
+  }
+  .site-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: 28px;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .site-menu a {
+    min-height: 44px;
+    padding: 0;
+  }
+  .site-menu .menu-only {
+    display: none;
+  }
+}
+
+/* ---------- Hero motion (off under reduced motion) ---------- */
+@keyframes ic-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes ic-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ic-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(201, 163, 106, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(201, 163, 106, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom {
+    animation: ic-zoom 14s ease-out both;
+  }
+  .hero-up {
+    opacity: 0;
+    animation: ic-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: var(--delay, 0s);
+  }
+  .hero-logo {
+    opacity: 0;
+    animation:
+      ic-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+      ic-glow 4s ease-in-out 1.2s infinite;
+  }
+}
