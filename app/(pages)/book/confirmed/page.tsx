@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CardIcon, CheckCircleIcon } from "@/components/icons";
+import { CalendarIcon, CardIcon, CheckCircleIcon } from "@/components/icons";
+import { CONFIRMATION_COOKIE, parseConfirmation } from "@/lib/booking/confirmation";
 import { formatSlotLong } from "@/lib/booking/time";
 import { getCatalog } from "@/lib/catalog";
 import { servicePriceLabel } from "@/lib/data";
@@ -12,65 +14,71 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function ConfirmedPage({ searchParams }: PageProps<"/book/confirmed">) {
+export default function ConfirmedPage() {
   return (
     <main className="mx-auto max-w-[720px] px-5 py-20 md:px-8 md:py-24">
-      <Suspense fallback={<Heading />}>
-        <Confirmation searchParams={searchParams} />
+      <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
+        <Confirmation />
       </Suspense>
     </main>
   );
 }
 
-function Heading() {
-  return (
-    <div className="mb-10 text-center">
-      <CheckCircleIcon size={48} className="mx-auto mb-5 text-gold" />
-      <p className="eyebrow mb-3">Booking confirmed</p>
-      <h1 className="display text-[40px] text-white md:text-[56px]">
-        You&apos;re <span className="text-gold">booked in</span>
-      </h1>
-    </div>
-  );
-}
-
 /**
- * Shows what was booked. The details come from the link the booking form
- * redirects to; the booking itself is only readable by staff.
+ * Shows the booking that was just made in this browser. The details come
+ * from a short-lived cookie set by the booking action, never from the URL.
  */
-async function Confirmation({ searchParams }: Pick<PageProps<"/book/confirmed">, "searchParams">) {
-  const [params, { services, barbers, settings }] = await Promise.all([searchParams, getCatalog()]);
-  const service = services.find((item) => item.slug === params.service);
-  const barber = barbers.find((item) => item.id === params.barber);
-  const start = typeof params.start === "string" && !Number.isNaN(Date.parse(params.start)) ? params.start : null;
-  const reference = typeof params.ref === "string" ? params.ref.slice(0, 8).toUpperCase() : null;
+async function Confirmation() {
+  const [cookieStore, { services, barbers, settings }] = await Promise.all([cookies(), getCatalog()]);
+  const booking = parseConfirmation(cookieStore.get(CONFIRMATION_COOKIE)?.value);
+  const service = booking && services.find((item) => item.slug === booking.serviceSlug);
+  const barber = booking && barbers.find((item) => item.id === booking.barberId);
+
+  if (!booking || !service || !barber) {
+    return (
+      <div className="text-center">
+        <CalendarIcon size={48} className="mx-auto mb-5 text-gold" />
+        <h1 className="display mb-4 text-[40px] text-white md:text-[56px]">No booking to show</h1>
+        <p className="mx-auto mb-10 max-w-md text-text-muted">
+          This page shows a booking right after it is made. To check an existing booking, email{" "}
+          <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
+            {site.email}
+          </a>
+          .
+        </p>
+        <Link href="/book" className="btn btn-primary">
+          Book a cut
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <>
-      <Heading />
+      <div className="mb-10 text-center">
+        <CheckCircleIcon size={48} className="mx-auto mb-5 text-gold" />
+        <p className="eyebrow mb-3">Booking confirmed</p>
+        <h1 className="display text-[40px] text-white md:text-[56px]">
+          You&apos;re <span className="text-gold">booked in</span>
+        </h1>
+      </div>
 
-      {service && barber && start && (
-        <div className="mb-6 rounded-2xl border border-border bg-surface p-6 text-[15px] md:p-8">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-            <dt className="text-text-subtle">Service</dt>
-            <dd className="text-right text-text">{service.name}</dd>
-            <dt className="text-text-subtle">Barber</dt>
-            <dd className="text-right text-text">{barber.name}</dd>
-            <dt className="text-text-subtle">When</dt>
-            <dd className="text-right text-text">{formatSlotLong(start)}</dd>
-            {reference && (
-              <>
-                <dt className="text-text-subtle">Reference</dt>
-                <dd className="text-right font-mono text-text">{reference}</dd>
-              </>
-            )}
-          </dl>
-          <p className="mt-4 flex items-baseline justify-between border-t border-border pt-4">
-            <span className="text-text-subtle">Price</span>
-            <span className="font-display text-2xl text-gold">{servicePriceLabel(service)}</span>
-          </p>
-        </div>
-      )}
+      <div className="mb-6 rounded-2xl border border-border bg-surface p-6 text-[15px] md:p-8">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+          <dt className="text-text-subtle">Service</dt>
+          <dd className="text-right text-text">{service.name}</dd>
+          <dt className="text-text-subtle">Barber</dt>
+          <dd className="text-right text-text">{barber.name}</dd>
+          <dt className="text-text-subtle">When</dt>
+          <dd className="text-right text-text">{formatSlotLong(booking.start)}</dd>
+          <dt className="text-text-subtle">Reference</dt>
+          <dd className="text-right font-mono text-text">{booking.ref.slice(0, 8).toUpperCase()}</dd>
+        </dl>
+        <p className="mt-4 flex items-baseline justify-between border-t border-border pt-4">
+          <span className="text-text-subtle">Price</span>
+          <span className="font-display text-2xl text-gold">{servicePriceLabel(service)}</span>
+        </p>
+      </div>
 
       <p className="mb-6 flex items-center gap-2.5 rounded-xl bg-surface-gold p-4 text-[15px]">
         <CardIcon size={20} className="shrink-0 text-gold" />

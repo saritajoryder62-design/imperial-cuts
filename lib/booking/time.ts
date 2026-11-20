@@ -39,6 +39,16 @@ export type Availability = Record<string, Slot[]>;
 /** Cache key for one barber + service pair. */
 export const availabilityKey = (barberId: string, serviceId: string) => `${barberId}:${serviceId}`;
 
+/** Labels for one start time. */
+export function slotLabels(startIso: string): Omit<Slot, "taken"> {
+  const start = new Date(startIso);
+  return {
+    start: start.toISOString(),
+    label: formatInTimeZone(start, TZ, "h:mm"),
+    fullLabel: formatInTimeZone(start, TZ, "h:mmaaa"),
+  };
+}
+
 /** Noon UTC on a shop date. Safe for weekday maths: no DST edge nearby. */
 function noonUtc(date: string): Date {
   return new Date(`${date}T12:00:00Z`);
@@ -88,13 +98,7 @@ export function candidateSlots(
 
   const slots: Omit<Slot, "taken">[] = [];
   for (let t = open; t <= lastStart; t += intervalMin * 60_000) {
-    if (t < earliest.getTime()) continue;
-    const start = new Date(t);
-    slots.push({
-      start: start.toISOString(),
-      label: formatInTimeZone(start, TZ, "h:mm"),
-      fullLabel: formatInTimeZone(start, TZ, "h:mmaaa"),
-    });
+    if (t >= earliest.getTime()) slots.push(slotLabels(new Date(t).toISOString()));
   }
   return slots;
 }

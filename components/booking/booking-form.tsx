@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { createBooking, fetchAvailability } from "@/app/(pages)/book/actions";
 import { CancellationPolicy } from "@/components/cancellation-policy";
 import { CardIcon } from "@/components/icons";
@@ -51,8 +51,10 @@ export function BookingForm({
   const [details, setDetails] = useState({ name: "", phone: "", email: "", notes: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string>();
+  const [timesError, setTimesError] = useState(false);
   const [loadingTimes, startLoadingTimes] = useTransition();
   const [submitting, startSubmitting] = useTransition();
+  const latestKey = useRef(initialAvailability.key);
 
   const service = services.find((item) => item.id === serviceId) ?? services[0];
   const barber = barbers.find((item) => item.id === barberId) ?? barbers[0];
@@ -68,14 +70,29 @@ export function BookingForm({
   function choose(nextBarberId: string, nextServiceId: string) {
     setBarberId(nextBarberId);
     setServiceId(nextServiceId);
+    setTimesError(false);
     const key = availabilityKey(nextBarberId, nextServiceId);
+    latestKey.current = key;
     if (cache[key]) {
       moveOffClosedDay(cache[key]);
       return;
     }
     startLoadingTimes(async () => {
-      const data = await fetchAvailability(nextBarberId, nextServiceId);
-      if (!data) return;
+      let data: Availability | null = null;
+      try {
+        data = await fetchAvailability(nextBarberId, nextServiceId);
+      } catch {
+        // Network trouble: handled below like any other failed load.
+      }
+      // A slower answer for an earlier choice must not move the current one.
+      if (latestKey.current !== key) {
+        if (data) setCache((current) => ({ ...current, [key]: data }));
+        return;
+      }
+      if (!data) {
+        setTimesError(true);
+        return;
+      }
       setCache((current) => ({ ...current, [key]: data }));
       moveOffClosedDay(data);
     });
@@ -215,6 +232,13 @@ export function BookingForm({
             {loadingTimes && !availability ? (
               <p className="text-text-muted" role="status">
                 Loading times…
+              </p>
+            ) : timesError && !availability ? (
+              <p role="alert" className="text-danger">
+                Couldn&apos;t load times just now.{" "}
+                <button type="button" className="link-gold underline" onClick={() => choose(barberId, serviceId)}>
+                  Try again
+                </button>
               </p>
             ) : slots.some((slot) => !slot.taken) ? (
               <div className="flex flex-wrap gap-2.5">

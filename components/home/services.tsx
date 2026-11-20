@@ -36,6 +36,8 @@ export async function Services() {
             const Icon = icons[card.icon];
             const single = matched.length === 1 ? matched[0] : null;
             const fromCents = Math.min(...matched.map((service) => service.priceCents));
+            // "From" when the price can vary: a "from" price, or several services on one card.
+            const showFrom = !single || single.priceFrom;
             return (
               <li key={card.key}>
                 <article className="relative isolate flex h-full min-h-[380px] flex-col gap-3.5 overflow-hidden rounded-2xl border border-border px-7 pt-[180px] pb-8">
@@ -64,7 +66,11 @@ export async function Services() {
                   </p>
                   <div className="flex items-center justify-between border-t border-border pt-3.5">
                     <p className="font-display text-[22px] tracking-[0.02em] text-text uppercase">
-                      <span className="text-[13px] tracking-[0.08em] text-text-subtle">From</span>{" "}
+                      {showFrom && (
+                        <>
+                          <span className="text-[13px] tracking-[0.08em] text-text-subtle">From</span>{" "}
+                        </>
+                      )}
                       {formatPrice(fromCents)}
                     </p>
                     <Link
