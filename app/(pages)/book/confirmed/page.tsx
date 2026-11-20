@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ConfirmedPage() {
   return (
-    <main className="mx-auto max-w-[720px] px-5 py-20 md:px-8 md:py-24">
+    <main className="mx-auto max-w-180 px-5 py-20 md:px-8 md:py-24">
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
         <Confirmation />
       </Suspense>

@@ -196,12 +196,12 @@ export function BookingForm({
 
         {/* 03 Day and time */}
         <Step number={step(3)} title="Pick a day & time" error={errors.startsAt} errorId="startsAt-error">
-          <div className="-mx-1 mb-5 flex gap-2.5 overflow-x-auto p-1 [scrollbar-color:var(--color-border-strong)_transparent] [scrollbar-width:thin] md:mx-0 md:flex-wrap md:overflow-visible">
+          <div className="-mx-1 mb-5 flex gap-2.5 overflow-x-auto p-1 [scrollbar-color:var(--color-border-strong)_transparent] scrollbar-thin md:mx-0 md:flex-wrap md:overflow-visible">
             {days.map((day) => {
               // While new times load, keep days usable rather than flashing them shut.
               const closed = availability ? !hasOpenSlot(availability, day.date) : false;
               return (
-                <label key={day.date} className="chip min-w-[72px] shrink-0 rounded-2xl px-[18px] py-3 text-center">
+                <label key={day.date} className="chip min-w-18 shrink-0 rounded-2xl px-4.5 py-3 text-center">
                   <input
                     type="radio"
                     name="day"
@@ -213,7 +213,7 @@ export function BookingForm({
                       setStartsAt("");
                     }}
                   />
-                  <span aria-hidden="true" className="block text-xs tracking-[0.1em] uppercase">
+                  <span aria-hidden="true" className="block text-xs tracking-widest uppercase">
                     {day.weekday}
                   </span>
                   <strong aria-hidden="true" className="text-xl">

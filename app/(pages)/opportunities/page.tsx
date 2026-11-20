@@ -28,7 +28,7 @@ const cards = [
 
 export default function OpportunitiesPage() {
   return (
-    <main className="mx-auto max-w-[1240px] px-5 pt-20 pb-24 md:px-8 md:pt-24 md:pb-[120px]">
+    <main className="mx-auto max-w-310 px-5 pt-20 pb-24 md:px-8 md:pt-24 md:pb-[120px]">
       <div className="mx-auto mb-14 max-w-[760px] text-center md:mb-[72px]">
         <p className="eyebrow mb-3">Opportunities</p>
         <h1 className="display mb-5 text-[40px] leading-[1.05] text-white md:text-[64px]">
