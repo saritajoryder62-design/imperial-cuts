@@ -50,7 +50,7 @@ export function slotLabels(startIso: string): Omit<Slot, "taken"> {
 }
 
 /** Noon UTC on a shop date. Safe for weekday maths: no DST edge nearby. */
-function noonUtc(date: string): Date {
+export function noonUtc(date: string): Date {
   return new Date(`${date}T12:00:00Z`);
 }
 

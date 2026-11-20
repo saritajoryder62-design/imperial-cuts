@@ -117,6 +117,24 @@ export function CheckCircleIcon(props: IconProps) {
   );
 }
 
+/** Circle with a slash: "Close off time" in the admin panel. */
+export function BanIcon(props: IconProps) {
+  return (
+    <Stroke strokeWidth={1.8} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.6 5.6l12.8 12.8" />
+    </Stroke>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Stroke strokeWidth={2} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Stroke>
+  );
+}
+
 export function MenuIcon(props: IconProps) {
   return (
     <Stroke strokeWidth={1.8} {...props}>

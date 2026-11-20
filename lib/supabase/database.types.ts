@@ -403,6 +403,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_day_closures: {
+        Args: {
+          p_barber_id: string
+          p_close?: string[]
+          p_date: string
+          p_open?: string[]
+          p_reason?: string
+          p_whole_day?: boolean
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       booking_status: "booked" | "done" | "no_show" | "cancelled"
