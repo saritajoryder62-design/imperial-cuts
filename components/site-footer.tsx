@@ -86,8 +86,10 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto max-w-310 border-t border-divider px-5 py-6 text-[13px] text-text-faint md:px-8">
-        {/* No public login link: staff go straight to /admin/login. */}© <CurrentYear /> Imperial Cuts, Te Puke.
-        All rights reserved.
+        © <CurrentYear /> Imperial Cuts, Te Puke. All rights reserved. ·{" "}
+        <Link href="/admin/login" className="underline-offset-4 hover:text-text-muted hover:underline">
+          Admin login
+        </Link>
       </div>
     </footer>
   );
