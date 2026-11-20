@@ -1,0 +1,9 @@
+# Netlify build settings. Node version comes from .nvmrc.
+# Netlify detects Next.js and adds its runtime automatically.
+# Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+# GMAIL_USER and GMAIL_APP_PASSWORD in Site configuration > Environment variables.
+# Never put secret values in this file.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
