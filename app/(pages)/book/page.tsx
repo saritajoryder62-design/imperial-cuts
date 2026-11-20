@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function BookPage({ searchParams }: PageProps<"/book">) {
   return (
-    <main className="mx-auto max-w-[1240px] px-5 pt-14 pb-24 md:px-8 md:pt-16">
+    <main className="mx-auto max-w-310 px-5 pt-14 pb-24 md:px-8 md:pt-16">
       <p className="eyebrow mb-2">Book Online</p>
       <h1 className="display mb-2 text-[40px] text-white md:text-[52px]">
         Lock in your <span className="text-gold">chair</span>
@@ -73,11 +73,11 @@ function BookingSkeleton() {
         <div className="h-7 w-56 rounded bg-surface-2" />
         <div className="grid gap-3 sm:grid-cols-2">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="h-[86px] rounded-2xl border border-border bg-surface" />
+            <div key={i} className="h-21.5 rounded-2xl border border-border bg-surface" />
           ))}
         </div>
       </div>
-      <div className="h-[420px] rounded-2xl border border-border bg-surface" />
+      <div className="h-105 rounded-2xl border border-border bg-surface" />
     </div>
   );
 }

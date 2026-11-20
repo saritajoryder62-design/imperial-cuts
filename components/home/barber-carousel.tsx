@@ -139,7 +139,7 @@ function BarberCard({ barber, wide = false }: { barber: Barber; wide?: boolean }
       className={`flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface ${wide ? "md:flex-row" : ""}`}
     >
       <div
-        className={`relative flex h-[300px] shrink-0 items-center justify-center bg-[#24211E] ${wide ? "md:h-auto md:min-h-[400px] md:w-[42%]" : "md:h-[360px]"}`}
+        className={`relative flex h-75 shrink-0 items-center justify-center bg-[#24211E] ${wide ? "md:h-auto md:min-h-100 md:w-[42%]" : "md:h-90"}`}
       >
         {barber.photoUrl ? (
           <Image
@@ -159,7 +159,7 @@ function BarberCard({ barber, wide = false }: { barber: Barber; wide?: boolean }
         <h3 className={`display text-[28px] text-text ${wide ? "md:text-4xl" : ""}`}>{barber.name}</h3>
         <p className="text-sm font-semibold tracking-[0.08em] text-gold uppercase">{barber.role}</p>
         <p className={`mb-3 text-base text-text-muted ${wide ? "max-w-[46ch] md:text-[17px]" : "flex-1"}`}>{barber.bio}</p>
-        <Link href={`/book?barber=${barber.id}`} className="btn btn-ghost self-start px-[22px]">
+        <Link href={`/book?barber=${barber.id}`} className="btn btn-ghost self-start px-5.5">
           Book with {firstName}
         </Link>
       </div>

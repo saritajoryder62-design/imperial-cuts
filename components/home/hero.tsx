@@ -19,7 +19,7 @@ const logoMask: CSSProperties = {
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[640px] items-center justify-center overflow-hidden text-center md:min-h-[720px]">
+    <section id="top" className="relative flex min-h-160 items-center justify-center overflow-hidden text-center md:min-h-180">
       <div className="hero-zoom absolute inset-0" aria-hidden="true">
         <Image
           src="/images/hero-hands.jpg"
@@ -33,7 +33,7 @@ export function Hero() {
       </div>
       <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
 
-      <div className="relative flex max-w-[900px] flex-col items-center gap-5 px-5 py-20 md:gap-6 md:px-8 md:py-[88px]">
+      <div className="relative flex max-w-225 flex-col items-center gap-5 px-5 py-20 md:gap-6 md:px-8 md:py-22">
         {/* The glow and the blend sit on the wrapper so they follow the masked shape, not the photo's square edge. */}
         <span className="hero-logo block mix-blend-screen">
           <Image
@@ -44,7 +44,7 @@ export function Hero() {
             sizes="240px"
             loading="eager"
             style={logoMask}
-            className="block h-auto w-[200px] md:w-[240px]"
+            className="block h-auto w-50 md:w-60"
           />
         </span>
         <h1
@@ -56,7 +56,7 @@ export function Hero() {
         <p className="hero-up -mt-2 font-script text-[36px] leading-[1.2] text-gold min-[480px]:text-[44px] md:text-[56px]" style={delay(0.45)}>
           The baddest cuts in town
         </p>
-        <p className="hero-up max-w-[640px] text-base text-text-body md:text-lg" style={delay(0.6)}>
+        <p className="hero-up max-w-160 text-base text-text-body md:text-lg" style={delay(0.6)}>
           Imperial Cuts is a local Te Puke barbershop built on precision, good chat and a chair you&apos;ll want to
           come back to. From skin fades to beard tidy-ups, every cut gets our full attention. Walk in looking good,
           walk out feeling better.

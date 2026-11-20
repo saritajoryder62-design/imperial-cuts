@@ -21,8 +21,8 @@ export async function Services() {
     .filter(({ matched }) => matched.length > 0);
 
   return (
-    <section id="services" className="border-t border-divider px-5 py-20 md:px-8 md:py-[88px]">
-      <div className="mx-auto max-w-[1240px]">
+    <section id="services" className="border-t border-divider px-5 py-20 md:px-8 md:py-22">
+      <div className="mx-auto max-w-310">
         <div className="mb-12 text-center md:mb-14">
           <p className="eyebrow mb-3">Services &amp; Prices</p>
           <h2 className="display text-4xl text-white md:text-5xl">
@@ -40,7 +40,7 @@ export async function Services() {
             const showFrom = !single || single.priceFrom;
             return (
               <li key={card.key}>
-                <article className="relative isolate flex h-full min-h-[380px] flex-col gap-3.5 overflow-hidden rounded-2xl border border-border px-7 pt-[180px] pb-8">
+                <article className="relative isolate flex h-full min-h-95 flex-col gap-3.5 overflow-hidden rounded-2xl border border-border px-7 pt-45 pb-8">
                   <Image
                     src={card.image}
                     alt=""
@@ -76,7 +76,7 @@ export async function Services() {
                     <Link
                       href={single ? `/book?service=${single.slug}` : "/book"}
                       aria-label={`Book ${card.name}`}
-                      className="link-gold flex min-h-11 items-center text-[13px] font-semibold tracking-[0.1em] uppercase"
+                      className="link-gold flex min-h-11 items-center text-[13px] font-semibold tracking-widest uppercase"
                     >
                       Book <span aria-hidden="true">&nbsp;→</span>
                     </Link>

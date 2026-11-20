@@ -1,10 +1,10 @@
 import Image from "next/image";
 
-const photo = "photo-bw block h-[220px] w-full rounded-2xl object-cover md:h-[300px]";
+const photo = "photo-bw block h-[220px] w-full rounded-2xl object-cover md:h-75";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-[88px]">
+    <section id="about" className="mx-auto max-w-310 px-5 py-20 md:px-8 md:py-22">
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-[72px]">
         <div className="grid grid-cols-2 gap-3">
           <Image

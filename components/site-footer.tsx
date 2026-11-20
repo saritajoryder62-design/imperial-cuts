@@ -26,7 +26,7 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-bg">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pt-16 pb-10 text-[15px] md:grid-cols-[2fr_1fr_1fr_1.4fr] md:gap-12 md:px-8">
+      <div className="mx-auto grid max-w-310 gap-10 px-5 pt-16 pb-10 text-[15px] md:grid-cols-[2fr_1fr_1fr_1.4fr] md:gap-12 md:px-8">
         <div>
           <p className="display mb-3 text-[26px] text-text">Imperial Cuts</p>
           <p className="max-w-80 text-text-subtle">Te Puke&apos;s barbershop for sharp cuts and clean fades.</p>
@@ -85,7 +85,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1240px] border-t border-divider px-5 py-6 text-[13px] text-text-faint md:px-8">
+      <div className="mx-auto max-w-310 border-t border-divider px-5 py-6 text-[13px] text-text-faint md:px-8">
         {/* No public login link: staff go straight to /admin/login. */}© <CurrentYear /> Imperial Cuts, Te Puke.
         All rights reserved.
       </div>

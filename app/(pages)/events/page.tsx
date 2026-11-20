@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <main className="mx-auto max-w-[900px] px-5 py-20 text-center md:px-8 md:py-[120px]">
+    <main className="mx-auto max-w-225 px-5 py-20 text-center md:px-8 md:py-30">
       <p className="eyebrow mb-3">Events</p>
       <h1 className="display mb-5 text-[40px] leading-[1.05] text-white md:text-[64px]">
         What&apos;s on at <span className="text-gold">Imperial Cuts</span>
