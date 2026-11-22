@@ -152,6 +152,30 @@ export type Database = {
           },
         ]
       }
+      page_views: {
+        Row: {
+          created_at: string
+          id: number
+          path: string
+          source: string
+          visit_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          path: string
+          source?: string
+          visit_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          path?: string
+          source?: string
+          visit_id?: string
+        }
+        Relationships: []
+      }
       services: {
         Row: {
           active: boolean
@@ -342,6 +366,7 @@ export type Database = {
       }
     }
     Functions: {
+      admin_site_stats: { Args: { p_date: string }; Returns: Json }
       admin_stats: {
         Args: { p_date: string }
         Returns: {
@@ -395,6 +420,10 @@ export type Database = {
       }
       is_owner: { Args: never; Returns: boolean }
       is_staff: { Args: never; Returns: boolean }
+      record_page_view: {
+        Args: { p_path: string; p_source: string; p_visit_id: string }
+        Returns: undefined
+      }
       reopen_slot: { Args: { p_block_id: string }; Returns: undefined }
       set_booking_status: {
         Args: {

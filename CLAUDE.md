@@ -34,6 +34,7 @@ The pre-commit hook (`.husky/pre-commit`) runs `eslint --fix` on staged files (l
 - Supabase over `@supabase/supabase-js` and `@supabase/ssr`. Validation uses Zod. Dates use `date-fns` and `date-fns-tz`. Every time is in `Pacific/Auckland`.
 - Email: nodemailer through the shop's Gmail SMTP (`lib/email.ts`), not Resend.
 - Hosting: Netlify free plan, not Vercel. Vercel Hobby does not allow commercial use, so do not add `@vercel/analytics`.
+- Analytics: first-party, in Supabase. `components/page-view-tracker.tsx` (in the `(site)` and `(pages)` layouts only) posts to `app/api/track/route.ts`, which calls the `record_page_view` database function. The dashboard reads `admin_site_stats` (staff only). There are no cookies and no IP addresses. A visit is one tab session (a random id in sessionStorage). Bots, `/admin`, `/api`, and visitors with Do Not Track or Global Privacy Control set are skipped.
 
 ## Layout
 
@@ -81,7 +82,6 @@ lib/site.ts        Shop contact details: keep them in this one constant
 
 ## Not built yet
 
-- Website visit stats on the admin dashboard (the tile is a placeholder). Choose a Netlify-compatible option; Vercel Analytics is out.
 - SEO extras: `HairSalon` JSON-LD, `sitemap.ts`, `robots.ts`, Open Graph image.
 - Admin pages "Services & prices", "Hours" and "Clients" (the sidebar shows them as "Soon").
 
