@@ -2,10 +2,13 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { availabilityKey, loadAvailability, type Availability } from "@/lib/booking/availability";
 import { CONFIRMATION_COOKIE, type ConfirmedBooking } from "@/lib/booking/confirmation";
 import { bookingSchema, firstErrors, type BookingFormState } from "@/lib/booking/schema";
 import { getCatalog } from "@/lib/catalog";
+import { servicePriceLabel } from "@/lib/data";
+import { sendBookingEmails } from "@/lib/email";
 import { createPublicClient } from "@/lib/supabase/server";
 
 /**
@@ -94,6 +97,22 @@ export async function createBooking(formData: FormData): Promise<BookingFormStat
       barberId: barber.id,
       start: new Date(startsAt).toISOString(),
     };
+
+    // Sent after the response, so the customer is not kept waiting and a
+    // Gmail problem cannot stop the booking going through.
+    const emailDetails = {
+      ref: booking.id,
+      serviceName: service.name,
+      priceLabel: servicePriceLabel(service),
+      barberName: barber.name,
+      start: confirmed.start,
+      customerName: name,
+      customerPhone: phone,
+      customerEmail: email,
+      notes,
+      cancelPolicyHours: catalog.settings.cancelPolicyHours,
+    };
+    after(() => sendBookingEmails(emailDetails));
   } catch (error) {
     console.error("createBooking failed:", error);
     return SAVE_FAILED;

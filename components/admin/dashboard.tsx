@@ -61,8 +61,94 @@ function Change({ now, before }: { now: number; before: number }) {
   );
 }
 
+/** "▲ 0.4 pts" style change for a percentage. */
+function PointsChange({ now, before }: { now: number; before: number }) {
+  const diff = Math.round((now - before) * 10) / 10;
+  if (diff === 0) return <span className="text-[13px] font-semibold text-text-subtle">Same as last week</span>;
+  const up = diff > 0;
+  return (
+    <span className={`text-[13px] font-semibold ${up ? "text-success" : "text-danger"}`}>
+      <span aria-hidden="true">{up ? "▲" : "▼"} </span>
+      <span className="sr-only">{up ? "Up" : "Down"} </span>
+      {Math.abs(diff)} pts
+    </span>
+  );
+}
+
+/** Share of visits that ended in an online booking, as a percentage. */
+const conversion = (bookings: number, visits: number) => (visits === 0 ? 0 : (bookings / visits) * 100);
+
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Home",
+  "/book": "Book Online",
+  "/book/confirmed": "Booking confirmed",
+  "/events": "Events",
+  "/opportunities": "Opportunities",
+};
+
+const SOURCE_NAMES: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  google: "Google",
+  bing: "Bing",
+  duckduckgo: "DuckDuckGo",
+  tiktok: "TikTok",
+};
+
+/** "Google, Facebook and direct visits" */
+function listSources(sources: string[]) {
+  const names = sources.map((source) => (source === "direct" ? "direct visits" : (SOURCE_NAMES[source] ?? source)));
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+/** Seven small bars, one per day. Today's bar is gold. */
+function DailyBars({ daily }: { daily: { date: string; visits: number }[] }) {
+  const max = Math.max(1, ...daily.map((day) => day.visits));
+  const first = daily[0]?.visits ?? 0;
+  const last = daily[daily.length - 1]?.visits ?? 0;
+  return (
+    <svg
+      width="122"
+      height="48"
+      viewBox="0 0 122 48"
+      role="img"
+      aria-label={`Daily visits over the last 7 days, from ${first} to ${last} today`}
+      className="mt-1.5"
+    >
+      {daily.map((day, i) => {
+        const height = Math.max(4, Math.round((day.visits / max) * 44));
+        return (
+          <rect
+            key={day.date}
+            x={i * 18}
+            y={48 - height}
+            width="12"
+            height={height}
+            rx="3"
+            className={i === daily.length - 1 ? "fill-gold" : "fill-border-strong"}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+function PerformanceTile({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-surface p-5">
+      <div className={tileLabel}>{label}</div>
+      {children}
+    </div>
+  );
+}
+
 function Performance({ data }: { data: DashboardData }) {
   const { onlineLast7, onlinePrev7 } = data.stats;
+  const analytics = data.analytics;
+  const rateNow = analytics ? conversion(onlineLast7, analytics.visitsLast7) : 0;
+  const rateBefore = analytics ? conversion(onlinePrev7, analytics.visitsPrev7) : 0;
+
   return (
     <section aria-labelledby="performance-title" className="mb-8">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
@@ -71,22 +157,53 @@ function Performance({ data }: { data: DashboardData }) {
         </h2>
         <span className="text-[13px] text-text-faint">Last 7 days</span>
       </div>
-      <div className="grid gap-4 sm:grid-cols-[minmax(200px,1fr)_minmax(0,3fr)]">
-        <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-surface p-5">
-          <div className={tileLabel}>Online bookings</div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+        {analytics && (
+          <>
+            <PerformanceTile label="Website visits">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <span className={`${tileNumber} text-text`}>{analytics.visitsLast7.toLocaleString("en-NZ")}</span>
+                <Change now={analytics.visitsLast7} before={analytics.visitsPrev7} />
+              </div>
+              <div className="text-xs text-text-faint">vs last week ({analytics.visitsPrev7.toLocaleString("en-NZ")})</div>
+              <DailyBars daily={analytics.daily} />
+            </PerformanceTile>
+            <PerformanceTile label="Page views">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <span className={`${tileNumber} text-text`}>{analytics.viewsLast7.toLocaleString("en-NZ")}</span>
+                <Change now={analytics.viewsLast7} before={analytics.viewsPrev7} />
+              </div>
+              <div className="text-xs text-text-faint">vs last week ({analytics.viewsPrev7.toLocaleString("en-NZ")})</div>
+            </PerformanceTile>
+          </>
+        )}
+        <PerformanceTile label="Online bookings">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className={`${tileNumber} text-text`}>{onlineLast7}</span>
             <Change now={onlineLast7} before={onlinePrev7} />
           </div>
           <div className="text-xs text-text-faint">vs last week ({onlinePrev7})</div>
-        </div>
-        <div className="flex items-center rounded-2xl border border-dashed border-border-strong p-5 text-sm text-text-subtle">
-          <p>
-            Website visits, page views and the visit&nbsp;→&nbsp;booking rate will show here once site analytics is
-            connected.
-          </p>
-        </div>
+        </PerformanceTile>
+        {analytics && (
+          <PerformanceTile label="Visit → booking">
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <span className={`${tileNumber} text-text`}>{analytics.visitsLast7 === 0 ? "–" : `${rateNow.toFixed(1)}%`}</span>
+              {analytics.visitsLast7 > 0 && analytics.visitsPrev7 > 0 && <PointsChange now={rateNow} before={rateBefore} />}
+            </div>
+            <div className="text-xs text-text-faint">Online bookings per visit</div>
+          </PerformanceTile>
+        )}
       </div>
+      {analytics ? (
+        analytics.topPages.length > 0 && (
+          <p className="mt-2.5 text-[13px] text-text-faint">
+            Top pages: {analytics.topPages.map((page) => PAGE_NAMES[page.path] ?? page.path).join(" · ")}.
+            {analytics.topSources.length > 0 && <> Most visitors come from {listSources(analytics.topSources.map((s) => s.source))}.</>}
+          </p>
+        )
+      ) : (
+        <p className="mt-2.5 text-[13px] text-text-faint">Website visit numbers could not be loaded just now. Bookings are not affected.</p>
+      )}
     </section>
   );
 }

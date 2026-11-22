@@ -374,6 +374,61 @@
   }
 }
 
+/* ---------- Walk-in banner (moving strip above the header) ---------- */
+.walkin-banner {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.walkin-track {
+  display: flex;
+  width: max-content;
+}
+.walkin-run {
+  display: flex;
+  flex-shrink: 0;
+}
+.walkin-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+.walkin-dot {
+  margin: 0 1.75rem;
+  font-size: 10px;
+}
+@keyframes ic-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walkin-track {
+    animation: ic-marquee 40s linear infinite;
+  }
+  .walkin-banner:hover .walkin-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walkin-track {
+    width: auto;
+    justify-content: center;
+  }
+  .walkin-run[aria-hidden],
+  .walkin-item[aria-hidden],
+  .walkin-dot {
+    display: none;
+  }
+}
+
 /* ---------- Hero motion (off under reduced motion) ---------- */
 @keyframes ic-zoom {
   from {

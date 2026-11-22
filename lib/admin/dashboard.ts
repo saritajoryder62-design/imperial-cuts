@@ -1,4 +1,5 @@
 import { formatInTimeZone } from "date-fns-tz";
+import { z } from "zod";
 import { shopDate } from "@/lib/booking/time";
 import { getCatalog, type Catalog } from "@/lib/catalog";
 import { site } from "@/lib/site";
@@ -53,6 +54,28 @@ export type DashboardStats = {
   onlinePrev7: number;
 };
 
+/** Website analytics for the last 7 days, from the `admin_site_stats` database function. */
+const analyticsSchema = z.object({
+  visits_last_7: z.number(),
+  visits_prev_7: z.number(),
+  views_last_7: z.number(),
+  views_prev_7: z.number(),
+  daily: z.array(z.object({ date: z.string(), visits: z.number() })),
+  top_pages: z.array(z.object({ path: z.string(), views: z.number() })),
+  top_sources: z.array(z.object({ source: z.string(), visits: z.number() })),
+});
+
+export type SiteAnalytics = {
+  visitsLast7: number;
+  visitsPrev7: number;
+  viewsLast7: number;
+  viewsPrev7: number;
+  /** One entry per day, oldest first. The last one is today. */
+  daily: { date: string; visits: number }[];
+  topPages: { path: string; views: number }[];
+  topSources: { source: string; visits: number }[];
+};
+
 /** The dashboard's address bar settings: which week, day and barber. */
 export type DashboardView = {
   week: string;
@@ -67,6 +90,8 @@ export type DashboardData = {
   todayLabel: string;
   catalog: Pick<Catalog, "barbers" | "services" | "hoursByBarber" | "settings">;
   stats: DashboardStats;
+  /** Null when the analytics could not be read. The rest of the dashboard still works. */
+  analytics: SiteAnalytics | null;
   todayBookings: AdminBooking[];
   view: DashboardView;
   week: {
@@ -131,7 +156,7 @@ export async function loadDashboard(
   const from = dayBounds(dates[0]).start.toISOString();
   const to = dayBounds(dates[dates.length - 1]).end.toISOString();
 
-  const [statsRes, bookingsRes, blocksRes] = await Promise.all([
+  const [statsRes, bookingsRes, blocksRes, analyticsRes] = await Promise.all([
     db.rpc("admin_stats", { p_date: today }),
     db
       .from("admin_bookings")
@@ -142,6 +167,7 @@ export async function loadDashboard(
       .neq("status", "cancelled")
       .order("starts_at"),
     db.from("time_blocks").select("id, barber_id, starts_at, ends_at, reason").lt("starts_at", to).gt("ends_at", from),
+    db.rpc("admin_site_stats", { p_date: today }),
   ]);
   for (const res of [statsRes, bookingsRes, blocksRes]) {
     if (res.error) throw new Error(`Supabase: ${res.error.message}`);
@@ -184,7 +210,31 @@ export async function loadDashboard(
     onlinePrev7: s?.online_prev_7 ?? 0,
   };
 
-  return buildDashboard(catalog, view, { stats, bookings, blocks }, now);
+  const analytics = readAnalytics(analyticsRes);
+  return buildDashboard(catalog, view, { stats, analytics, bookings, blocks }, now);
+}
+
+/** Analytics are an extra: log a problem and carry on, rather than break the dashboard. */
+function readAnalytics(res: { data: unknown; error: { message: string } | null }): SiteAnalytics | null {
+  if (res.error) {
+    console.error("admin_site_stats failed:", res.error.message);
+    return null;
+  }
+  const parsed = analyticsSchema.safeParse(res.data);
+  if (!parsed.success) {
+    console.error("admin_site_stats returned an unexpected shape:", parsed.error.message);
+    return null;
+  }
+  const a = parsed.data;
+  return {
+    visitsLast7: a.visits_last_7,
+    visitsPrev7: a.visits_prev_7,
+    viewsLast7: a.views_last_7,
+    viewsPrev7: a.views_prev_7,
+    daily: a.daily,
+    topPages: a.top_pages,
+    topSources: a.top_sources,
+  };
 }
 
 /**
@@ -194,11 +244,11 @@ export async function loadDashboard(
 export function buildDashboard(
   catalog: Catalog,
   view: DashboardView,
-  rows: { stats: DashboardStats; bookings: AdminBooking[]; blocks: ClosedBlock[] },
+  rows: { stats: DashboardStats; analytics: SiteAnalytics | null; bookings: AdminBooking[]; blocks: ClosedBlock[] },
   now: Date,
 ): DashboardData {
   const { barbers, settings, hoursByBarber } = catalog;
-  const { stats, bookings, blocks } = rows;
+  const { stats, analytics, bookings, blocks } = rows;
   const today = shopDate(now);
   const { week: monday, day, barber: barberFilter } = view;
   const days = weekOf(monday);
@@ -234,6 +284,7 @@ export function buildDashboard(
     todayLabel: formatInTimeZone(now, site.timeZone, "EEEE d MMMM"),
     catalog: { barbers, services: catalog.services, hoursByBarber, settings },
     stats,
+    analytics,
     todayBookings: bookings.filter((item) => item.date === today),
     view,
     week: {
