@@ -23,10 +23,9 @@ export const site = {
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 
-// TODO(client): replace with the real registration, qualification and award.
+// Shop hygiene and quality standards shown in the footer.
 export const standards = [
   "Tools cleaned & sanitised between every client",
-  "[Council health & hygiene registration]",
-  "[Barber qualification / NZ Hairdressing Industry Training]",
-  "[Award name – year]",
+  "Professional barbering & modern styling",
+  "Dedicated hygiene & personal care standards",
 ];
