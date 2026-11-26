@@ -94,7 +94,7 @@ export async function sendBookingEmails(booking: BookingEmailDetails): Promise<v
     const rows: [string, string][] = [...bookingRows, ["Where", address]];
     const policy =
       `Need to change it? Please cancel or reschedule at least ${booking.cancelPolicyHours} hours ahead ` +
-      `by emailing ${site.email}.`;
+      `by replying to this email or contacting us through our website.`;
     sends.push(
       mailer.sendMail({
         from,
@@ -135,5 +135,54 @@ export async function sendBookingEmails(booking: BookingEmailDetails): Promise<v
   const results = await Promise.allSettled(sends);
   for (const result of results) {
     if (result.status === "rejected") console.error("Booking email failed:", result.reason);
+  }
+}
+
+export type ContactEmailDetails = {
+  name: string;
+  email: string;
+  phone: string;
+  topicLabel: string;
+  message: string;
+};
+
+/**
+ * Sends a website contact enquiry to the shop's inbox (`GMAIL_USER`).
+ * Returns `true` when delivered, `false` when mail is unconfigured or fails.
+ */
+export async function sendContactEmail(enquiry: ContactEmailDetails): Promise<boolean> {
+  const mailer = getTransport();
+  const shopInbox = process.env.GMAIL_USER;
+  if (!mailer || !shopInbox) {
+    console.warn("Contact email skipped: GMAIL_USER or GMAIL_APP_PASSWORD is not set.");
+    return false;
+  }
+
+  const from = `"${site.name}" <${shopInbox}>`;
+  const rows: [string, string][] = [
+    ["Topic", enquiry.topicLabel],
+    ["Name", enquiry.name],
+    ["Email", enquiry.email],
+    ["Phone", enquiry.phone || "(not given)"],
+  ];
+
+  const htmlMessage = escapeHtml(enquiry.message).replaceAll("\n", "<br>");
+
+  try {
+    await mailer.sendMail({
+      from,
+      to: shopInbox,
+      replyTo: enquiry.email,
+      subject: `[${site.name}] ${enquiry.topicLabel}: ${enquiry.name}`,
+      text: `New website enquiry.\n\n${detailsText(rows)}\n\nMessage:\n${enquiry.message}`,
+      html:
+        `<p>New website enquiry.</p>${detailsTable(rows)}` +
+        `<p style="margin-top:16px"><strong>Message</strong></p>` +
+        `<p style="white-space:pre-line">${htmlMessage}</p>`,
+    });
+    return true;
+  } catch (error) {
+    console.error("Contact email failed:", error);
+    return false;
   }
 }

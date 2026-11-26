@@ -12,6 +12,7 @@ const explore = [
   { href: "/book", label: "Book Online" },
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** Reads the clock once a day, so the page itself can stay static. */
@@ -33,10 +34,10 @@ export function SiteFooter() {
           <p className="display mb-3 text-[26px] text-text">{site.name}</p>
           <p className="max-w-80 text-text-subtle">Te Puke&apos;s barbershop for sharp cuts and clean fades.</p>
           <p className="mt-5 text-text-subtle">
-            Contact us:{" "}
-            <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
-              {site.email}
-            </a>
+            Got a question?{" "}
+            <Link href="/contact" className="link-gold font-semibold">
+              Contact us
+            </Link>
           </p>
         </div>
 

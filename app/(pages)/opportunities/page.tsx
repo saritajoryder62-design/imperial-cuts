@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CheckCircleIcon, ScissorsIcon } from "@/components/icons";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Opportunities",
@@ -14,7 +14,7 @@ const cards = [
     body: "We're interested in teaming up with like-minded local businesses – think brand collabs, events, cross-promotions, sponsorships and community projects. If you've got an idea that brings people together and lifts Te Puke, we want to hear it.",
     points: ["Brand & product collaborations", "Pop-ups, events & community days", "Sponsorships & local partnerships"],
     cta: "Get in touch",
-    subject: "Collaboration with Imperial Barbers",
+    topic: "collaboration",
   },
   {
     icon: ScissorsIcon,
@@ -22,7 +22,7 @@ const cards = [
     body: "We're looking for skilled, experienced barbers to join the crew. If you've got sharp fades, clean line-ups, great chat and a passion for the craft, there could be a chair here with your name on it.",
     points: ["Proven barbering experience", "Strong fades, beard work & customer care", "Reliable, professional & team-minded"],
     cta: "Apply now",
-    subject: "Barber application",
+    topic: "barber",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function OpportunitiesPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-        {cards.map(({ icon: Icon, title, body, points, cta, subject }) => (
+        {cards.map(({ icon: Icon, title, body, points, cta, topic }) => (
           <article
             key={title}
             className="flex flex-col gap-[18px] rounded-2xl border border-border bg-surface p-8 md:p-12"
@@ -55,19 +55,20 @@ export default function OpportunitiesPage() {
               ))}
             </ul>
             <div className="mt-auto pt-3">
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`} className="btn btn-primary px-[30px]">
+              <Link href={`/contact?topic=${topic}`} className="btn btn-primary px-[30px]">
                 {cta}
-              </a>
+              </Link>
             </div>
           </article>
         ))}
       </div>
 
       <p className="mt-12 text-center text-[15px] text-text-subtle">
-        Send your details, portfolio or idea to{" "}
-        <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
-          {site.email}
-        </a>
+        Send your details, portfolio or idea via our{" "}
+        <Link href="/contact" className="link-gold font-semibold">
+          contact form
+        </Link>
+        .
       </p>
     </main>
   );

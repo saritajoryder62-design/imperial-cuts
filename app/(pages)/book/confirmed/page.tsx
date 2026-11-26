@@ -7,7 +7,6 @@ import { CONFIRMATION_COOKIE, parseConfirmation } from "@/lib/booking/confirmati
 import { formatSlotLong } from "@/lib/booking/time";
 import { getCatalog } from "@/lib/catalog";
 import { servicePriceLabel } from "@/lib/data";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Booking confirmed",
@@ -40,10 +39,10 @@ async function Confirmation() {
         <CalendarIcon size={48} className="mx-auto mb-5 text-gold" />
         <h1 className="display mb-4 text-[40px] text-white md:text-[56px]">No booking to show</h1>
         <p className="mx-auto mb-10 max-w-md text-text-muted">
-          This page shows a booking right after it is made. To check an existing booking, email{" "}
-          <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
-            {site.email}
-          </a>
+          This page shows a booking right after it is made. To check an existing booking,{" "}
+          <Link href="/contact?topic=booking" className="link-gold font-semibold">
+            contact us
+          </Link>
           .
         </p>
         <Link href="/book" className="btn btn-primary">
@@ -86,10 +85,10 @@ async function Confirmation() {
       </p>
 
       <p className="mb-10 text-[15px] text-text-muted">
-        Need to change it? Please cancel or reschedule at least {settings.cancelPolicyHours} hours ahead. Email{" "}
-        <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
-          {site.email}
-        </a>
+        Need to change it? Please cancel or reschedule at least {settings.cancelPolicyHours} hours ahead via our{" "}
+        <Link href="/contact?topic=booking" className="link-gold font-semibold">
+          contact form
+        </Link>
         .
       </p>
 

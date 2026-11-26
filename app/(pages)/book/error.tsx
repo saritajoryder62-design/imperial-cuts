@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/lib/site";
+import Link from "next/link";
 
 /** Shown if the booking page fails to load (for example, the database is down). */
 export default function BookingError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -9,10 +9,10 @@ export default function BookingError({ retry }: { error: Error & { digest?: stri
       <p className="eyebrow mb-3">Book Online</p>
       <h1 className="display mb-4 text-[40px] text-white">Booking is having a moment</h1>
       <p className="mx-auto mb-10 max-w-md text-text-muted">
-        We couldn&apos;t load the booking page. Please try again, or email{" "}
-        <a href={`mailto:${site.email}`} className="link-gold font-semibold break-all">
-          {site.email}
-        </a>{" "}
+        We couldn&apos;t load the booking page. Please try again, or{" "}
+        <Link href="/contact?topic=booking" className="link-gold font-semibold">
+          contact us
+        </Link>{" "}
         to book.
       </p>
       <button type="button" className="btn btn-primary" onClick={() => retry()}>

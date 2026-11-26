@@ -9,14 +9,12 @@ export const site = {
   name: "Imperial Barbers",
   town: "Te Puke",
   region: "Te Puke, Bay of Plenty",
-  // TODO(client): confirm spelling – "imperal" (no i after the r) vs "imperial".
-  email: "imperalcutstepuke@gmail.com",
   facebookUrl: "https://www.facebook.com/p/Imperial-Cuts-61593809334943/",
   // TODO(client): phone number.
-  address: "19 Banquet Street",
+  address: "19B Queen Street",
   // The shop is not listed on Google yet, so the map searches the street
   // address rather than the shop name.
-  mapsQuery: "19 Banquet Street, Te Puke, New Zealand",
+  mapsQuery: "19B Queen Street, Te Puke, New Zealand",
   timeZone: "Pacific/Auckland",
 } as const;
 
