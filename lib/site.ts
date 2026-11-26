@@ -9,8 +9,6 @@ export const site = {
   name: "Imperial Barbers",
   town: "Te Puke",
   region: "Te Puke, Bay of Plenty",
-  // TODO(client): confirm spelling – "imperal" (no i after the r) vs "imperial".
-  email: "imperalcutstepuke@gmail.com",
   facebookUrl: "https://www.facebook.com/p/Imperial-Cuts-61593809334943/",
   // TODO(client): phone number.
   address: "19 Banquet Street",

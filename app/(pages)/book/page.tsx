@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { availabilityKey, loadAvailability } from "@/lib/booking/availability";
 import { upcomingDays } from "@/lib/booking/time";
 import { cancellationPolicyText, getCatalog } from "@/lib/catalog";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book Online",
@@ -37,10 +37,10 @@ async function BookingLoader({ searchParams }: Pick<PageProps<"/book">, "searchP
   if (services.length === 0 || barbers.length === 0) {
     return (
       <p className="rounded-2xl border border-border bg-surface p-8 text-text-muted">
-        Online booking isn&apos;t available right now. Please email{" "}
-        <a href={`mailto:${site.email}`} className="link-gold font-semibold">
-          {site.email}
-        </a>{" "}
+        Online booking isn&apos;t available right now. Please{" "}
+        <Link href="/contact?topic=booking" className="link-gold font-semibold">
+          contact us
+        </Link>{" "}
         to book.
       </p>
     );
