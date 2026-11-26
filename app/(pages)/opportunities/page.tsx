@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Opportunities",
-  description: "Collaborate with Imperial Cuts Te Puke, or join the crew as a barber.",
+  description: "Collaborate with Imperial Barbers Te Puke, or join the crew as a barber.",
 };
 
 const cards = [
@@ -14,7 +14,7 @@ const cards = [
     body: "We're interested in teaming up with like-minded local businesses – think brand collabs, events, cross-promotions, sponsorships and community projects. If you've got an idea that brings people together and lifts Te Puke, we want to hear it.",
     points: ["Brand & product collaborations", "Pop-ups, events & community days", "Sponsorships & local partnerships"],
     cta: "Get in touch",
-    subject: "Collaboration with Imperial Cuts",
+    subject: "Collaboration with Imperial Barbers",
   },
   {
     icon: ScissorsIcon,
@@ -35,7 +35,7 @@ export default function OpportunitiesPage() {
           Grow <span className="text-gold">with us</span>
         </h1>
         <p className="text-lg text-text-muted">
-          Imperial Cuts is building something special in Te Puke, and we&apos;re always keen to connect with good
+          Imperial Barbers is building something special in Te Puke, and we&apos;re always keen to connect with good
           people – whether you run a business or you&apos;re a barber who takes pride in the craft.
         </p>
       </div>

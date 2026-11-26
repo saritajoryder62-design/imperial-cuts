@@ -1,6 +1,6 @@
-# Imperial Cuts Te Puke
+# Imperial Barbers Te Puke
 
-Website and online booking for **Imperial Cuts**, a barbershop in Te Puke, Aotearoa New Zealand.
+Website and online booking for **Imperial Barbers**, a barbershop in Te Puke, Aotearoa New Zealand.
 
 Customers can browse services and prices, meet the barbers, and book a time online. Payment is taken in the shop (cash or EFTPOS); the site never handles money.
 
@@ -140,4 +140,4 @@ The shop still has to confirm:
 
 ## Licence
 
-Private project. © Imperial Cuts, Te Puke. All rights reserved.
+Private project. © Imperial Barbers, Te Puke. All rights reserved.

@@ -51,13 +51,13 @@ export function Hero() {
           className="hero-up font-display text-[44px] leading-[1.05] font-bold tracking-[0.02em] text-white uppercase md:text-[72px]"
           style={delay(0.25)}
         >
-          Imperial Cuts Te Puke
+          Imperial Barbers Te Puke
         </h1>
         <p className="hero-up -mt-2 font-script text-[36px] leading-[1.2] text-gold min-[480px]:text-[44px] md:text-[56px]" style={delay(0.45)}>
           The baddest cuts in town
         </p>
         <p className="hero-up max-w-160 text-base text-text-body md:text-lg" style={delay(0.6)}>
-          Imperial Cuts is a local Te Puke barbershop built on precision, good chat and a chair you&apos;ll want to
+          Imperial Barbers is a local Te Puke barbershop built on precision, good chat and a chair you&apos;ll want to
           come back to. From skin fades to beard tidy-ups, every cut gets our full attention. Walk in looking good,
           walk out feeling better.
         </p>

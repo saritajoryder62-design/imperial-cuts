@@ -5,6 +5,7 @@ import { site, standards } from "@/lib/site";
 
 const explore = [
   { href: "/#services", label: "Services" },
+  { href: "/#work", label: "Our Work" },
   { href: "/#barbers", label: "Barbers" },
   { href: "/#location", label: "Location" },
   { href: "/#about", label: "About Us" },
@@ -29,7 +30,7 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-bg">
       <div className="mx-auto grid max-w-310 gap-10 px-5 pt-16 pb-10 text-[15px] md:grid-cols-[2fr_1fr_1fr_1.4fr] md:gap-12 md:px-8">
         <div>
-          <p className="display mb-3 text-[26px] text-text">Imperial Cuts</p>
+          <p className="display mb-3 text-[26px] text-text">{site.name}</p>
           <p className="max-w-80 text-text-subtle">Te Puke&apos;s barbershop for sharp cuts and clean fades.</p>
           <p className="mt-5 text-text-subtle">
             Contact us:{" "}
@@ -87,7 +88,7 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto max-w-310 border-t border-divider px-5 py-6 text-[13px] text-text-faint md:px-8">
-        © <CurrentYear /> Imperial Cuts, Te Puke. All rights reserved. ·{" "}
+        © <CurrentYear /> {site.name}, Te Puke. All rights reserved. ·{" "}
         <Link href="/admin/login" className="underline-offset-4 hover:text-text-muted hover:underline">
           Admin login
         </Link>

@@ -23,8 +23,8 @@ const mrDafoe = Mr_Dafoe({
 
 export const metadata: Metadata = {
   title: {
-    default: "Imperial Cuts Te Puke | Barber Shop",
-    template: "%s | Imperial Cuts Te Puke",
+    default: "Imperial Barbers Te Puke | Barber Shop",
+    template: "%s | Imperial Barbers Te Puke",
   },
   description: "Sharp cuts, clean fades and proper beard work in Te Puke. Book online, pay in shop.",
 };

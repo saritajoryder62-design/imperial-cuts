@@ -61,7 +61,7 @@ export async function Location() {
       <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-surface md:mt-12">
         <iframe
           src={mapsEmbedUrl}
-          title="Map showing Imperial Cuts in Te Puke"
+          title="Map showing Imperial Barbers in Te Puke"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="block h-90 w-full border-0 filter-[grayscale(1)_invert(0.9)_contrast(0.9)]"

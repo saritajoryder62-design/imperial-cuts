@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Pop-ups, community days and shop nights at Imperial Cuts Te Puke. Coming soon.",
+  description: "Pop-ups, community days and shop nights at Imperial Barbers Te Puke. Coming soon.",
 };
 
 export default function EventsPage() {
@@ -12,7 +12,7 @@ export default function EventsPage() {
     <main className="mx-auto max-w-225 px-5 py-20 text-center md:px-8 md:py-30">
       <p className="eyebrow mb-3">Events</p>
       <h1 className="display mb-5 text-[40px] leading-[1.05] text-white md:text-[64px]">
-        What&apos;s on at <span className="text-gold">Imperial Cuts</span>
+        What&apos;s on at <span className="text-gold">Imperial Barbers</span>
       </h1>
       <p className="mx-auto mb-10 max-w-[560px] text-lg text-text-muted">
         Pop-ups, community days and shop nights are on the way. Details coming soon – follow us on Facebook to be

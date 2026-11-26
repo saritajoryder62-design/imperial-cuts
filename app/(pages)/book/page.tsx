@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book Online",
-  description: "Book your cut at Imperial Cuts Te Puke. Pick a time online, pay in shop with cash or EFTPOS.",
+  description: "Book your cut at Imperial Barbers Te Puke. Pick a time online, pay in shop with cash or EFTPOS.",
 };
 
 export default function BookPage({ searchParams }: PageProps<"/book">) {

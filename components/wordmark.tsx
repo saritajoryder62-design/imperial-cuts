@@ -2,12 +2,12 @@ import Link from "next/link";
 import { CrownIcon } from "@/components/icons";
 
 /**
- * Gold crown + "IMPERIAL CUTS". Links home, or to `href` (the admin panel
+ * Gold crown + "IMPERIAL BARBERS". Links home, or to `href` (the admin panel
  * uses its own). `small` keeps it at 18px, for the admin sidebar.
  */
 export function Wordmark({
   href = "/",
-  label = "Imperial Cuts – home",
+  label = "Imperial Barbers – home",
   small = false,
 }: {
   href?: string;
@@ -22,7 +22,7 @@ export function Wordmark({
           small ? "text-lg whitespace-nowrap" : "text-lg md:text-[22px]"
         }`}
       >
-        Imperial <span className="text-gold">Cuts</span>
+        Imperial <span className="text-gold">Barbers</span>
       </span>
     </Link>
   );

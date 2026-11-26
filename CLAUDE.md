@@ -1,8 +1,8 @@
 @AGENTS.md
 
-# Imperial Cuts Te Puke
+# Imperial Barbers Te Puke
 
-Website, online booking and admin panel for Imperial Cuts, a barbershop in Te Puke, New Zealand. Customers pay in the shop (cash or EFTPOS). The site never takes payment.
+Website, online booking and admin panel for Imperial Barbers, a barbershop in Te Puke, New Zealand. Customers pay in the shop (cash or EFTPOS). The site never takes payment.
 
 - Brief: `../imperial-cuts-handover.md`. Approved design export: `../Imperial Cuts – Website-project/` (`*.dc.html` artboards). Match the design. Where this file and the brief disagree, this file wins.
 - The Desktop-level `CLAUDE.md` (Turners Car Value API) also loads here. It belongs to a different project. Ignore it.

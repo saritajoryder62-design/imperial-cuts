@@ -143,6 +143,22 @@ export function MenuIcon(props: IconProps) {
   );
 }
 
+export function PlayIcon(props: IconProps) {
+  return (
+    <Stroke strokeWidth={1.8} {...props}>
+      <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+    </Stroke>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <Stroke strokeWidth={1.8} {...props}>
+      <path d="M8 5v14M16 5v14" strokeWidth={3} />
+    </Stroke>
+  );
+}
+
 /** Facebook glyph in a gold circle, for the footer. */
 export function FacebookBadge({ size = 32 }: { size?: number }) {
   return (

@@ -144,7 +144,7 @@ function BarberCard({ barber, wide = false }: { barber: Barber; wide?: boolean }
         {barber.photoUrl ? (
           <Image
             src={barber.photoUrl}
-            alt={`${barber.name}, barber at Imperial Cuts`}
+            alt={`${barber.name}, barber at Imperial Barbers`}
             fill
             sizes="(width >= 900px) 520px, 85vw"
             className="photo-bw object-cover"

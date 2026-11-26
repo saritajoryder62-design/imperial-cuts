@@ -6,7 +6,7 @@
  * confirm (handover section 10).
  */
 export const site = {
-  name: "Imperial Cuts",
+  name: "Imperial Barbers",
   town: "Te Puke",
   region: "Te Puke, Bay of Plenty",
   // TODO(client): confirm spelling – "imperal" (no i after the r) vs "imperial".
