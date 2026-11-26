@@ -1,5 +1,6 @@
 import { About } from "@/components/home/about";
 import { BarberCarousel } from "@/components/home/barber-carousel";
+import { Gallery } from "@/components/home/gallery";
 import { Hero } from "@/components/home/hero";
 import { Location } from "@/components/home/location";
 import { ServiceCircles } from "@/components/home/service-circles";
@@ -15,6 +16,7 @@ export default async function HomePage() {
       <ServiceCircles />
       <About />
       <Services />
+      <Gallery />
 
       {barbers.length > 0 && (
         <section id="barbers" className="mx-auto max-w-310 px-5 py-20 md:px-8 md:py-30">
