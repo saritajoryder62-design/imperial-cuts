@@ -14,7 +14,7 @@ const sections = [
 const comingSoon = ["Services & prices", "Hours", "Clients"];
 
 function AdminWordmark() {
-  return <Wordmark href="/admin" label="Imperial Cuts admin – dashboard" small />;
+  return <Wordmark href="/admin" label="Imperial Barbers admin – dashboard" small />;
 }
 
 function SignOutButton({ className = "" }: { className?: string }) {
