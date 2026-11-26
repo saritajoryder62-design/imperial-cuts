@@ -11,10 +11,10 @@ export const site = {
   region: "Te Puke, Bay of Plenty",
   facebookUrl: "https://www.facebook.com/p/Imperial-Cuts-61593809334943/",
   // TODO(client): phone number.
-  address: "19 Banquet Street",
+  address: "19B Queen Street",
   // The shop is not listed on Google yet, so the map searches the street
   // address rather than the shop name.
-  mapsQuery: "19 Banquet Street, Te Puke, New Zealand",
+  mapsQuery: "19B Queen Street, Te Puke, New Zealand",
   timeZone: "Pacific/Auckland",
 } as const;
 

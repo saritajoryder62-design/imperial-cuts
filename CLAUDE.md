@@ -71,7 +71,7 @@ lib/site.ts        Shop contact details: keep them in this one constant
 - The header menu stays short. Barbers, Location and Opportunities links live in the footer Explore column.
 - The footer has a visible "Admin login" link to `/admin/login`.
 - One active barber shows as a single wide card. The carousel dots appear only for 2 or more barbers. The booking "Your barber" step hides when only one barber is active.
-- The map embed searches for the town, not the shop name, until the client confirms the street address.
+- The map embed searches the street address (19B Queen Street, Te Puke), not the shop name, because the shop is not on Google yet.
 - Staff can insert walk-in and phone bookings directly. The phone number is optional for these and is stored as an empty string.
 
 ## Known issues
@@ -85,7 +85,7 @@ lib/site.ts        Shop contact details: keep them in this one constant
 - SEO extras: `HairSalon` JSON-LD, `sitemap.ts`, `robots.ts`, Open Graph image.
 - Admin pages "Services & prices", "Hours" and "Clients" (the sidebar shows them as "Soon").
 
-The client still has to confirm the street address, phone number, contact email spelling, cancellation policy values, real prices, and real photos. Most photos are low-resolution placeholders and must not ship without a licence.
+The client still has to confirm the phone number, contact email spelling, cancellation policy values, real prices, and real photos. Most photos are low-resolution placeholders and must not ship without a licence.
 
 ## Git
 
