@@ -2,16 +2,18 @@ import { About } from "@/components/home/about";
 import { BarberCarousel } from "@/components/home/barber-carousel";
 import { Gallery } from "@/components/home/gallery";
 import { Hero } from "@/components/home/hero";
+import { LocalBusinessJsonLd } from "@/components/home/local-business-json-ld";
 import { Location } from "@/components/home/location";
 import { ServiceCircles } from "@/components/home/service-circles";
 import { Services } from "@/components/home/services";
 import { getCatalog } from "@/lib/catalog";
 
 export default async function HomePage() {
-  const { barbers } = await getCatalog();
+  const { barbers, shopHours } = await getCatalog();
 
   return (
     <main>
+      <LocalBusinessJsonLd hours={shopHours} />
       <Hero />
       <ServiceCircles />
       <About />
