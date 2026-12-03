@@ -10,6 +10,7 @@ export const site = {
   town: "Te Puke",
   region: "Te Puke, Bay of Plenty",
   facebookUrl: "https://www.facebook.com/p/Imperial-Cuts-61593809334943/",
+  instagramUrl: "https://www.instagram.com/imperial_barberz/",
   // TODO(client): phone number.
   address: "19B Queen Street",
   // The shop is not listed on Google yet, so the map searches the street
