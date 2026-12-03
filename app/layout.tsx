@@ -27,6 +27,10 @@ export const metadata: Metadata = {
     template: "%s | Imperial Barbers Te Puke",
   },
   description: "Sharp cuts, clean fades and proper beard work in Te Puke. Book online, pay in shop.",
+  // Google Search Console ownership check. Keep it, or the site loses verification.
+  verification: {
+    google: "OfPLWIJC1yG5zcdWZaUS4LZCE74EnvVjzJ9wYnu32Jc",
+  },
 };
 
 export const viewport: Viewport = {
