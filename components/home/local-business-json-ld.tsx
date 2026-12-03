@@ -38,7 +38,7 @@ export function LocalBusinessJsonLd({ hours }: { hours: WeekHours }) {
       addressRegion: "Bay of Plenty",
       addressCountry: "NZ",
     },
-    sameAs: [site.facebookUrl],
+    sameAs: [site.facebookUrl, site.instagramUrl],
     ...(openingHoursSpecification.length > 0 && { openingHoursSpecification }),
   };
 
