@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Mr_Dafoe, Oswald } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -22,6 +23,8 @@ const mrDafoe = Mr_Dafoe({
 });
 
 export const metadata: Metadata = {
+  // Turns relative URLs (canonical, Open Graph images) into full ones.
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Imperial Barbers Te Puke | Barber Shop",
     template: "%s | Imperial Barbers Te Puke",

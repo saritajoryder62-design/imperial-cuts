@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteUrl as baseUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://imperialbarbers.co.nz";
-
   return [
     {
       url: baseUrl,

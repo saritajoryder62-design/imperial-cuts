@@ -18,6 +18,20 @@ export const site = {
   timeZone: "Pacific/Auckland",
 } as const;
 
+/**
+ * The live site address, with no trailing slash. Server-only use (metadata,
+ * robots, sitemap, JSON-LD). Order: NEXT_PUBLIC_SITE_URL if set, then URL,
+ * which Netlify sets at build time to the site's main address (the custom
+ * domain once one is added, otherwise the .netlify.app address), then the
+ * current live address for local builds.
+ * TODO(client): update the fallback if the shop buys its own domain.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.URL ||
+  "https://imperialbarbers.netlify.app"
+).replace(/\/+$/, "");
+
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 
